@@ -12,7 +12,7 @@ export interface VADConfig {
 export class VoiceActivityDetector {
   private audioContext: AudioContext;
   private analyser: AnalyserNode;
-  private dataArray: Uint8Array;
+  private dataArray: Uint8Array<ArrayBuffer>;
   private config: VADConfig;
   private intervalId: number | null = null;
   private volumeIntervalId: number | null = null;

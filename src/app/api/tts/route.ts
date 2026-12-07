@@ -50,19 +50,15 @@ export async function POST(request: NextRequest) {
     // Generate speech with Bella voice (female, American English, calm and professional)
     const audioStream = await elevenlabs.textToSpeech.convert('EXAVITQu4vr4xnSDxMaL', {
       text: text,
-      model_id: 'eleven_monolingual_v1',
-      voice_settings: {
+      modelId: 'eleven_monolingual_v1',
+      voiceSettings: {
         stability: 0.5,
-        similarity_boost: 0.75,
+        similarityBoost: 0.75,
       },
     });
 
-    // Convert async iterable to buffer
-    const chunks: Buffer[] = [];
-    for await (const chunk of audioStream) {
-      chunks.push(chunk);
-    }
-    const audioBuffer = Buffer.concat(chunks);
+    // Read the whole stream into a buffer
+    const audioBuffer = Buffer.from(await new Response(audioStream).arrayBuffer());
 
     // Return audio stream
     return new Response(audioBuffer, {
